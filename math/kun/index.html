@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Konicek</title>
+    <style>body {background-color: rgb(192,255,255);}
+           table,th,td {text-align:center; font-size:48px; color:#ffffff; border: 1px solid;
+           border-collapse: collapse; border-color:black; padding: 5px;}
+           .dx {background-color:red; color:red;  }
+           .dy {background-color:blue;color:blue; }
+    </style>
+</head>
+<body>
+<h2>Takhle může proskákat &#x2658; koníček &#x265E; celou šachovnici :</h2><table id="sach">
+</table><h2 id="konec"></h2>
+<script type="text/javascript">
+(async () => {
+  const sach = document.getElementById ('sach' );
+  const enda = document.getElementById ('konec');
+  const memory = new WebAssembly.Memory({ initial: 8 });
+  const importObject = {
+    env: { memory },      // nutné pro práci a pamětí
+    imports: {            // importované funkce do wasm
+      PrintOut : (ptr, len) => {
+        const view = new Uint8Array (memory.buffer, ptr, len);
+        const utf8decoder = new TextDecoder ();
+        sach.innerHTML = utf8decoder.decode(view);
+      },
+    },
+  };
+  const response = await fetch('./module.wasm');
+  const bytes    = await response.arrayBuffer();
+  const module   = await WebAssembly.instantiate(bytes, importObject);
+  module.instance.exports.init(memory.buffer.byteLength);
+  var n = 1;
+  var loop = () => {  // animace
+    const e = document.getElementById ('S' + n.toString());
+    if (!e) { enda.innerHTML = 'Konec animace'; return; }
+    e.style.color = 'white';  // zviditelnit číslo
+    n += 1;
+    setTimeout (loop, 500);
+  };
+  loop();
+})();
+</script>
+</body>
+</html>

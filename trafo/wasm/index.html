@@ -20,7 +20,7 @@
     <table><tr>
     <td width="100px"><input id="start"   type="button" value="Run"  onclick="ClickRun();" disabled="true"/></td>
     <td width="100px"><input id="circuit" type="button" value="File" onclick="ClickUpl();" disabled="true"/></td>
-    <td><div class="progressBar" id="status"><div></td>
+    <td><div class="progressBar" id="status"></div></td>
     </tr></table>
     <table><tr>
     <td width="40%"><textarea class="emscripten" id="input"  rows="25" spellcheck="false"></textarea></td>
@@ -55,7 +55,7 @@
       Po pravdě řečeno, je to dost citlivé na parametry, změníme-li frekvenci z 50 na 100 Hz, nic zajímavého se zase neděje.
       </p>
       <h2>Testy</h2>
-      <p><ul>
+      <ul>
       <li>Lze si vyzkoušet třeba tento <a href="./cir/cmos.cir" onclick="getUrl(this, './cir/cmos.png'); return false;">obvod</a>, je to
       <a href="../../spice/index.html" target="_blank">diskretizovaný RC oscilátor ze dvou hradel</a>. Jednoduše na to klikněte, ono se to načte samo.
       <li>Nebo lze vyzkoušet <a href="./cir/power.cir" onclick="getUrl(this, './cir/power.png'); return false;">elektronkový zesilovač</a>, je
@@ -70,7 +70,7 @@
       Buňka má 4 tranzistory, ale zase nepotřebuje kondenzátory, je to stejnosměrně vázáno.
       <li><a href="./cir/dclass.cir" onclick="getUrl(this, './cir/dclass.png'); return false;">Zesilovač</a> ve třídě D.
       <li>Obvod p. <a href="./cir/chua.cir" onclick="getUrl(this, './cir/chua.png'); return false;">Chua</a> s chaotickým chováním.
-      </ul></p>
+      </ul>
       <!-- <img src="power.png"/> -->
       <h2>Závěr</h2>
       <p>Je to jen hračka, na skutečnou práci to není a nebude, na hraní to vyhovuje. Neumí to digitální a smíšené obvody.
